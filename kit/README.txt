@@ -5,7 +5,7 @@ This USB works without internet. It has two jobs:
   B) Run offline AI chat, an offline medical encyclopedia and an encrypted vault
      of personal notes on any Windows, Linux or Mac computer.
 
-In a real emergency, call for help first: 112 (India / EU), 911 (US/Canada).
+In a real emergency, call for help first: 999 or 112 (UK), 112 (India / EU), 911 (US/Canada).
 The AI can be wrong. For medical questions, cross-check with the encyclopedia (option 4).
 
 
@@ -93,7 +93,7 @@ WHAT'S WHERE (EDEN-2-KIT drive)
   START-Windows.bat, start.sh, start-mac.command   launchers
   MAKE-VAULT-Windows.bat                           creates the vault (once; option 5 runs it for you)
   models\        Qwen3-4B-Q4_K_M.gguf, qwen2.5-1.5b-instruct-q4_k_m.gguf
-  library\       wikipedia_en_medicine_maxi_2026-04.zim (Kiwix format; any extra .zim from
+  library\       wikipedia_en_medicine_maxi_*.zim (Kiwix format; any extra .zim from
                  library.kiwix.org dropped here is used by options 3 and 4 automatically)
   bin\llama\     llama.cpp b11392 (Windows CPU+GPU, Linux CPU+GPU, Mac Intel+Apple)
   bin\kiwix\     kiwix-serve 3.8.1 for each system

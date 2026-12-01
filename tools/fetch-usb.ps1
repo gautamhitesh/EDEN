@@ -11,7 +11,7 @@ $items = @(
   @("$Ventoy\systemrescue-13.02-amd64.iso", 'https://fastly-cdn.system-rescue.org/releases/13.02/systemrescue-13.02-amd64.iso', 'ad4d670b72859d887c7960142a9a9d36a3e50446694a035e254442f65d6e7572'),
   @("$Kit\models\Qwen3-4B-Q4_K_M.gguf", 'https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf', '7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5'),
   @("$Kit\models\qwen2.5-1.5b-instruct-q4_k_m.gguf", 'https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf', '6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e'),
-  @("$Kit\library\wikipedia_en_medicine_maxi_2026-04.zim", 'https://download.kiwix.org/zim/wikipedia/wikipedia_en_medicine_maxi_2026-04.zim', '6f67340a7cd7665bb57c27d2bbff97e26f2037477c9ea597345a118286820331'),
+  @("$Kit\library\wikipedia_en_medicine_maxi_2026-10.zim", 'https://download.kiwix.org/zim/wikipedia/wikipedia_en_medicine_maxi_2026-10.zim', '9a1570f2f346aa18694ee520e0483f19b7447f69e0970e2f727c53ccf0dcc7d6'),
   @("$Kit\bin\_zip\llama-win-cpu.zip", "$llama/llama-b11392-bin-win-cpu-x64.zip", ''),
   @("$Kit\bin\_zip\llama-win-vulkan.zip", "$llama/llama-b11392-bin-win-vulkan-x64.zip", ''),
   @("$Kit\bin\llama\linux-x64.tar.gz", "$llama/llama-b11392-bin-ubuntu-x64.tar.gz", ''),

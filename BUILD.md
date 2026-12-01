@@ -22,7 +22,7 @@ Space actually used:
 |---|---|---|
 | Kit: launchers, llama.cpp, kiwix, VeraCrypt | 0.3 GB | EDEN-2-KIT |
 | Two AI models | 3.4 GB | EDEN-2-KIT |
-| WikiMed encyclopedia | 2.1 GB | EDEN-2-KIT |
+| WikiMed encyclopedia | 1.9 GB | EDEN-2-KIT |
 | Encrypted vault | 4 GB (you choose the size) | EDEN-2-KIT |
 | Tails + SystemRescue ISOs | 3.0 GB | EDEN-1-BOOT |
 | Ubuntu 24.04 desktop ISO (optional) | 5.9 GB | EDEN-1-BOOT |
@@ -71,7 +71,7 @@ can all read NTFS.
 
 ## Step 3: Copy the kit files
 
-1. Get this repository: **{{REPO_URL}}** → *Code → Download ZIP*, then unzip it.
+1. Get this repository: **https://github.com/gautamhitesh/EDEN** → *Code → Download ZIP*, then unzip it.
 2. Copy **everything inside the `kit` folder** to the root of the **EDEN-2-KIT** drive. Afterwards the EDEN-2-KIT
    drive should look like this:
 
@@ -104,7 +104,7 @@ re-run; interrupted downloads resume. Lines saying `SHA256 MISMATCH` mean a corr
 |---|---|---|
 | **Qwen3-4B** main model, Q4_K_M, 2.3 GB | [model page](https://huggingface.co/Qwen/Qwen3-4B-GGUF) · [direct download](https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf) | `models\Qwen3-4B-Q4_K_M.gguf` |
 | **Qwen2.5-1.5B-Instruct** small model, Q4_K_M, 1.0 GB | [model page](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF) · [direct download](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf) | `models\qwen2.5-1.5b-instruct-q4_k_m.gguf` |
-| **WikiMed**, Wikipedia medical articles, 2.1 GB | [download.kiwix.org/zim/wikipedia](https://download.kiwix.org/zim/wikipedia/) (`wikipedia_en_medicine_maxi_*.zim`) | `library\` (any `.zim` name) |
+| **WikiMed**, Wikipedia medical articles, 1.9 GB | [download.kiwix.org/zim/wikipedia](https://download.kiwix.org/zim/wikipedia/) (`wikipedia_en_medicine_maxi_*.zim`) | `library\` (any `.zim` name) |
 | **llama.cpp b11392**, runs the models | [release page](https://github.com/ggml-org/llama.cpp/releases/tag/b11392) | Windows zips unpacked to `bin\llama\win-cpu\`, `bin\llama\win-vulkan\`. Linux/macOS archives kept as `bin\llama\linux-x64.tar.gz`, `linux-vulkan.tar.gz`, `mac-arm64.tar.gz`, `mac-x64.tar.gz` |
 | **kiwix-tools 3.8.1**, serves the encyclopedia | [download.kiwix.org/release/kiwix-tools](https://download.kiwix.org/release/kiwix-tools/) | Windows zip unpacked to `bin\kiwix\win\`. Others kept as `bin\kiwix\linux-x64.tar.gz`, `mac-arm64.tar.gz`, `mac-x64.tar.gz` |
 | **VeraCrypt 1.26.29**, the vault | [veracrypt.io downloads](https://veracrypt.io/en/Downloads.html) | `vault\veracrypt\`: Portable `.exe`, Ubuntu console `.deb`, `VeraCrypt_FUSE-T_*.dmg` |

@@ -1,8 +1,3 @@
-<!--
-  TEMPLATE: replace every {{PLACEHOLDER}} with your own values, then delete this comment.
-  Find them all with:  grep -n "{{" README.md BUILD.md
--->
-
 <p align="center">
   <img src="assets/logo.svg" width="160" alt="EDEN logo">
 </p>
@@ -13,7 +8,7 @@
 
 <p align="center">
   <i>The garden you carry for the day everything else is gone.</i><br><br>
-  <b>An offline AI assistant, medical encyclopedia, encrypted vault and rescue OS on one {{USB_SIZE}}&nbsp;GB USB stick.</b><br>
+  <b>An offline AI assistant, medical encyclopedia, encrypted vault and rescue OS on one USB stick.</b><br>
   Plug it into any Windows, Linux or Mac computer. No internet, no install, no account.
 </p>
 
@@ -57,12 +52,14 @@ models, encyclopedia and tools are plain files that can be refreshed with one sc
 ## What's on the stick
 
 ```
-USB stick, {{USB_SIZE}} GB
-├── EDEN-1-BOOT   (exFAT, {{VENTOY_GB}} GB)  bootable ISOs: Ubuntu 24.04, Tails 7, SystemRescue 13, Windows 10
-├── VTOYEFI                        Ventoy boot loader (never touch)
-├── EDEN-2-KIT    (NTFS, {{KIT_GB}} GB)   the kit: launchers, models, encyclopedia, vault   <- this repo's kit/
-└── EDEN-3-SPARE  (NTFS, {{SPARE_GB}} GB)   backups (optional)
+USB stick (16 GB minimum, 32 GB recommended)
+├── EDEN-1-BOOT   (exFAT)  bootable ISOs: Ubuntu 24.04, Tails 7, SystemRescue 13, Windows 10
+├── VTOYEFI                Ventoy boot loader (never touch)
+├── EDEN-2-KIT    (NTFS)   the kit: launchers, models, encyclopedia, vault   <- this repo's kit/
+└── EDEN-3-SPARE  (NTFS)   backups (optional)
 ```
+
+Partition sizes for each stick size are in [BUILD.md](BUILD.md).
 
 | Component | Version | Size | Role |
 |---|---|---|---|
@@ -70,14 +67,14 @@ USB stick, {{USB_SIZE}} GB
 | Qwen3-4B Q4_K_M | GGUF | 2.3 GB | Main model, good answers on ~6 GB RAM |
 | Qwen2.5-1.5B-Instruct Q4_K_M | GGUF | 1.0 GB | Fallback for old 4 GB machines |
 | [Kiwix](https://kiwix.org) kiwix-serve | 3.8.1 | small | Serves `.zim` encyclopedias locally with full-text search |
-| WikiMed (wikipedia_en_medicine_maxi) | 2026-04 | 2.1 GB | Offline medical Wikipedia with images |
+| WikiMed (wikipedia_en_medicine_maxi) | 2026-10 | 1.9 GB | Offline medical Wikipedia with images |
 | [VeraCrypt](https://veracrypt.io) | 1.26.29 | portable + Linux + macOS (FUSE-T) | 4 GB encrypted vault (AES, SHA-512) |
 | [Ventoy](https://ventoy.net) | – | – | Multi-ISO boot menu |
 
 Drives are labelled `EDEN-<number>-<ROLE>`, and each holds an `EDEN-ID.txt` saying what belongs on it,
 so nobody copies files to the wrong place by accident.
 
-About {{FREE_GB}} GB of the EDEN-2-KIT partition is still free for more encyclopedias.
+Free space left on EDEN-2-KIT can hold more encyclopedias.
 
 ## How to use it
 
@@ -142,7 +139,7 @@ means running it again.
 ### 4. Picking the right hardware automatically
 The launcher detects a discrete GPU (NVIDIA / Radeon RX / Intel Arc) and uses the Vulkan build
 **pinned to that device**. Letting llama.cpp split work across the integrated and discrete GPU
-was measured at **{{SPLIT_TOKS}} tokens/s versus {{PINNED_TOKS}} tokens/s** pinned on the same machine. Without a usable
+was about **5× slower** than pinning one device, in testing on the same machine. Without a usable
 GPU it falls back to the CPU build. Apple Silicon uses Metal.
 
 ### 5. Retrieval without a vector database
@@ -183,19 +180,19 @@ never stored on the stick.
 
 ## Test results
 
-Measured on {{TEST_DATE}} by running the real scripts from the stick, with one medical question and
-one question only a note in the vault could answer:
+October 2026, running the real scripts from the stick:
 
-| Machine type | Backend | Medical (WikiMed) | Vault note | Time per answer |
-|---|---|---|---|---|
-| {{WINDOWS_MACHINE}} | {{BACKEND}} | {{PASS_OR_FAIL}} | {{PASS_OR_FAIL}} | {{SECONDS}} s |
-| {{MAC_MACHINE}} | {{BACKEND}} | {{PASS_OR_FAIL}} | {{PASS_OR_FAIL}} | {{SECONDS}} s |
-| {{LINUX_MACHINE}} | {{BACKEND}} | {{PASS_OR_FAIL}} | {{PASS_OR_FAIL}} | {{SECONDS}} s |
+| Check | Windows | macOS | Linux |
+|---|---|---|---|
+| Launcher + menu | pass | pass | not tested |
+| Chat, both models (options 1, 2) | pass | pass | not tested |
+| Vault created and opened (option 5) | pass | not tested | not tested |
+| Ask with the vault open (option 3) | not tested | not tested | not tested |
+| Booting the ISOs (Ventoy) | not tested | – | – |
 
-Use a machine type, not a model name (for example "desktop, discrete GPU", "laptop, CPU only").
-Backend is one of: Vulkan, CPU, Metal.
-
-Also tested: {{OTHER_TESTS}}
+Also checked on macOS (Apple Silicon, stock bash 3.2): `start.sh` unpacks and runs llama.cpp b11392
+and kiwix-serve 3.8.1 from the stick. Every download URL in `tools/fetch-usb.ps1` resolves, and the
+model and WikiMed SHA-256 values match the ones the publishers list.
 
 ## Bugs worth remembering
 
@@ -219,7 +216,8 @@ Also tested: {{OTHER_TESTS}}
   (the model ignores them).
 - PDFs and Word files in the vault must be saved as text before option 3 can read them.
 - Not yet verified on real hardware: Ventoy boots with Secure Boot on (expect MOK enrollment
-  on first boot), and opening the vault from Linux, Tails and macOS.
+  on first boot), option 3 answering from notes in an open vault, the Linux launcher, and opening
+  the vault from Linux, Tails and macOS. See the test table above.
 - Ideas: a WikiHow / survival `.zim`, a vision model for reading photos of documents, a second
   stick kept off-site.
 
@@ -248,9 +246,8 @@ powershell -File tools\fetch-usb.ps1 -Ventoy <EDEN-1-BOOT drive> -Kit <EDEN-2-KI
 
 ## How it was made
 
-Built {{BUILD_DATE}} by {{YOUR_NAME}}, pair-programming with **Claude Code** (Anthropic's agentic
-coding tool). The agent prepared the stick, wrote the launchers and ran the tests on Windows, Linux
-and macOS. {{YOUR_ROLE}}
+Built in October 2026 by Hitesh Gautam, pair-programming with **Claude Code** (Anthropic's agentic
+coding tool). The agent prepared the stick, wrote the launchers and ran the tests on Windows and macOS.
 
 ## Credits
 
